@@ -1,0 +1,434 @@
+<!-- MDG 홈 본문 (시안 v5 기준, 2026-12-07) -->
+<style>
+#price{scroll-margin-top:60px}
+.g-tag{background:#000;color:#7cf3a6;font-size:12px;letter-spacing:.06em;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.g-msg{font-size:17px;white-space:nowrap}
+.g-time{font-variant-numeric:tabular-nums;font-size:26px;font-weight:900;letter-spacing:.02em;color:#7cf3a6;background:#000;padding:4px 14px;border-radius:10px;white-space:nowrap;line-height:1.2;box-shadow:0 0 0 2px rgba(0,0,0,.15),0 0 18px rgba(0,0,0,.25)}
+@keyframes gPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.g-tag{animation:gPulse 1.6s ease-in-out infinite}
+.g-go{font-size:14px;white-space:nowrap}
+.mdg-gbar.off{display:none!important}
+.nw{white-space:nowrap}
+.pc-pill{display:inline-flex;flex-wrap:wrap;column-gap:6px;row-gap:2px}
+.pc-pill>*{white-space:nowrap}
+#price .plans4{margin-top:64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan-m{order:1}.plan-h{order:2}.plan-y{order:3}.plan-p{order:4}
+.yhot{margin-top:14px;font-size:14px;font-weight:900;color:#000;background:#ffd84a;padding:12px 14px 10px;border-radius:12px;display:block;text-align:center;line-height:1.3}
+#yLeft{display:block;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:30px;font-weight:900;letter-spacing:.02em;line-height:1.15}
+#yLeft small{font-size:13px;font-weight:900;display:block;opacity:.75}
+@media(max-width:1100px){#price .plans4{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-y{grid-column:1/-1;order:-1}}
+@media(max-width:620px){#price .plans4{grid-template-columns:1fr;gap:34px;margin-top:48px}.g-tag,.g-go{display:none}.g-msg{font-size:14px;white-space:normal;flex:1 1 auto}.g-time{font-size:20px;padding:4px 10px;flex:0 0 auto}#yLeft{font-size:32px}}
+.pc{flex:1 1 280px;min-width:0;position:relative;display:flex;flex-direction:column;border-radius:28px;box-sizing:border-box}
+.pc-side{margin-top:40px;padding:48px 28px 28px;background:linear-gradient(160deg,#1a1d1f 0%,#0d0d0d 65%);border:1px solid #2a2e30}
+.pc-main{flex-grow:1.12;padding:52px 28px 28px;border:2px solid transparent;background:linear-gradient(#0d0d0d,#0d0d0d) padding-box,linear-gradient(135deg,#5ee6e0,#7cf3a6) border-box;box-shadow:0 0 70px rgba(110,240,200,.18)}
+.pc-tag{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:#17191b;border:1px solid #2a2e30;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;padding:8px 24px;border-radius:999px;white-space:nowrap}
+.pc-badge{position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#5ee6e0,#7cf3a6);color:#000;font-size:14px;font-weight:900;padding:10px 28px;border-radius:999px;white-space:nowrap}
+.pc-name{font-size:26px;font-weight:900}
+.pc-desc{color:#8c8c8c;font-size:15px;margin-top:10px}
+.pc-price{margin-top:28px;display:flex;align-items:baseline;gap:10px}
+.pc-main .pc-price{margin-top:2px}
+.pc-num{font-size:clamp(40px,5vw,56px);font-weight:900;letter-spacing:-1px;line-height:1.1}
+.pc-unit{color:#8c8c8c;font-size:20px}
+.pc-pill{align-self:flex-start;margin-top:16px;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid rgba(123,232,214,.4);background:rgba(123,232,214,.08);color:#7be8d6}
+.pc-total{margin-top:16px;color:#7cf3a6;font-size:15px;font-weight:700}
+.pc-list{margin:26px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:15px;flex-grow:1}
+.pc-list li{position:relative;padding-left:24px}
+.pc-list li::before{content:"+";position:absolute;left:0;color:#7be8d6;font-weight:900}
+.pc-muted{color:#b3b3b3}
+.pc-btn{display:block;margin-top:28px;text-align:center;text-decoration:none;font-weight:900;padding:16px;border-radius:999px}
+.pc-btn-line{border:1px solid #3a3f41;color:#fff;font-weight:700}
+.pc-btn-fill{background:linear-gradient(90deg,#5ee6e0,#7cf3a6);color:#000;box-shadow:0 0 28px rgba(110,240,200,.35)}
+@media(max-width:620px){.pc-side{margin-top:0}.pc-main{margin-bottom:22px}.pc-tag{top:-16px}}
+
+#mdgPriceWrap{background:#000;color:#fff;font-family:"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;line-height:1.6}
+#mdgPriceWrap a{color:#7be8d6}
+#mdgPriceWrap a.pc-btn-fill{color:#000}#mdgPriceWrap a.pc-btn-line{color:#fff}
+#mdgPriceWrap *{box-sizing:border-box}
+#mdg-float-cta{transition:opacity .25s,transform .25s}#mdg-float-cta.mdg-hide{opacity:0;transform:translateY(12px);pointer-events:none}
+.mdg-gbar{position:relative!important;top:auto!important}
+.mdg-gbar .g-time{font-family:system-ui,sans-serif}
+</style>
+<template id="mdgBarTpl">
+<!-- 0. 오픈 게릴라 상단 띠 -->
+<div class="mdg-gbar" role="link" tabindex="0" aria-label="오픈 게릴라 할인 가격표로 이동" style="cursor: pointer; z-index: 50; display: block; text-decoration: none; color: #000; background: linear-gradient(90deg, #5ee6e0, #7cf3a6); box-shadow: 0 2px 18px rgba(110,240,200,.25)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; justify-content: center; gap: 8px 14px; font-weight: 900; line-height: 1.3">
+<span class="g-tag">OPEN SPECIAL</span><span class="g-msg"><span class="nw">🔥 오픈 게릴라 할인 ·</span> <span class="nw">1년권 월 15만원</span></span><span class="g-time mdg-gtime">--:--:--</span><span class="g-go">가격표 보기 ↓</span>
+</div>
+</div>
+
+
+</template>
+<div id="mdgPriceWrap">
+<!-- 0.5 훅: 실제 리뷰 343건 -->
+<section id="hook" style="max-width: 1000px; margin: 0 auto; padding: 72px 20px 24px; text-align: center">
+<div style="color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• REAL REVIEWS</div>
+<h1 style="margin: 12px 0 0; font-size: clamp(30px, 5vw, 50px); line-height: 1.25; font-weight: 900; letter-spacing: -1px">누적 구매 <span style="color: #7be8d6">1,000+</span>,<br>리뷰 <span style="color: #7be8d6">343건</span>, 평균 별점 <span style="color: #7be8d6">5.0</span></h1>
+<p style="margin: 14px auto 0; max-width: 600px; color: #b3b3b3; font-size: 16px">편집 없이, 실제 구매자가 남긴 그대로입니다.</p>
+<div style="position: relative; margin-top: 28px; max-height: 760px; overflow: hidden; border-radius: 14px; background: #fff">
+<img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-01.jpg?v=1207" loading="lazy" alt="실제 수강생 리뷰 전체 343건, 평균 5.0 — 사이버펑크 K-POP, u-he Diva, 세럼, Garage 특강 등 별점 5점 리뷰 목록" style="display: block; width: 100%">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 180px; background: linear-gradient(to bottom, rgba(0,0,0,0), #000)"></div>
+</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; text-align: left">
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 18px; font-size: 15px"><div style="color: #7be8d6; letter-spacing: 2px">★★★★★</div>"이 정도 정보를 이렇게 푸는게 맞나 싶었던 특강.. 진짜 디테일하신게 느껴졌고 이래야 곡이 팔리는구나 싶었네요. 많이 배웁니다."<div style="color: #8c8c8c; font-size: 13px; margin-top: 6px">Cyber Punk K-POP 오픈 특강</div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 18px; font-size: 15px"><div style="color: #7be8d6; letter-spacing: 2px">★★★★★</div>"솔직히 지금 아마추어 레벨들이 어디 뮬이나 숨고 이런데서 구할 수 있는 '자칭' 선생님들 중에서 이분보다 사운드 못하는 분들 분명 있음. 디테일 쩝니다."<div style="color: #8c8c8c; font-size: 13px; margin-top: 6px">Garage 특강 (Shift K3y, NewJeans)</div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 18px; font-size: 15px"><div style="color: #7be8d6; letter-spacing: 2px">★★★★★</div>"나도 어느정도는 할 줄 안다고 생각한 장르인데 내가 하는것보다 훨씬 세련되게 하는구나 싶었어서 큰 도움 됐던 특강입니다"<div style="color: #8c8c8c; font-size: 13px; margin-top: 6px">BASS HOUSE 특강 (Skrillex, Knock2)</div></div>
+</div>
+<a href="https://makemdg01.imweb.me/38" style="display: inline-block; margin-top: 18px; background: #7be8d6; color: #000; text-decoration: none; font-weight: 900; padding: 15px 30px; border-radius: 999px">리뷰 343건 전부 보기 →</a>
+</section>
+
+<!-- 2. 후기 먼저 -->
+<section id="reviews" style="max-width: 1100px; margin: 0 auto; padding: 40px 20px 40px">
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 20px 8px; text-align: center"><div style="font-size: clamp(22px, 6vw, 32px); font-weight: 900; color: #7be8d6">1,000+</div><div style="color: #b3b3b3; font-size: 14px">누적 구매</div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 20px 8px; text-align: center"><div style="font-size: clamp(22px, 6vw, 32px); font-weight: 900; color: #7be8d6">5.0</div><div style="color: #b3b3b3; font-size: 14px">평균 별점</div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 20px 8px; text-align: center"><div style="font-size: clamp(22px, 6vw, 32px); font-weight: 900; color: #7be8d6">343건</div><div style="color: #b3b3b3; font-size: 14px">작성된 리뷰</div></div>
+</div>
+<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: start">
+<figure style="margin: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-02.jpg?v=1207" loading="lazy" alt="수강생 카톡: 하이브 본선 붙었습니다" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 10px; display: block; background: #b2c7da"><figcaption style="margin-top: 10px; font-weight: 700">"저 하이브 본선 붙었습니다!"</figcaption></figure>
+<figure style="margin: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-03.jpg?v=1207" loading="lazy" alt="수강생 카톡: 드디어 발매됐습니다" style="width: 100%; aspect-ratio: 3 / 4; object-fit: contain; object-position: center; border-radius: 10px; display: block; background: #000; border: 1px solid #262626; box-sizing: border-box"><figcaption style="margin-top: 10px; font-weight: 700">"스포티파이에서 제 음악이 나와요"</figcaption></figure>
+<figure style="margin: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-04.jpg?v=1207" loading="lazy" alt="수강생 카톡: 꿈꾸던 회사 합격" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 10px; display: block; background: #b2c7da"><figcaption style="margin-top: 10px; font-weight: 700">"포기하려던 음악, 꿈꾸던 회사에 합격했어요"</figcaption></figure>
+<figure style="margin: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-05.jpg?v=1207" loading="lazy" alt="수강생 카톡: 데뷔곡에 픽스" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 10px; display: block; background: #b2c7da"><figcaption style="margin-top: 10px; font-weight: 700">"참여한 곡이 데뷔곡으로 픽스됐어요"</figcaption></figure>
+</div>
+<div style="max-width: 900px; margin: 28px auto 0; background: #0d0d0d; border: 1px solid #262626; border-radius: 16px; padding: clamp(22px, 5vw, 36px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• 후기 · 미독고 강사가 되기 전</div>
+<h3 style="margin: 12px 0 0; font-size: 28px; line-height: 1.4">"저도 비전공자였습니다."</h3>
+<p style="margin: 18px 0 0; color: #e6e6e6; font-size: 17px; line-height: 1.85">작곡을 전공하지 않았습니다.<br>어디서부터 시작해야 할지도 몰랐습니다.</p>
+<p style="margin: 18px 0 0; color: #e6e6e6; font-size: 17px; line-height: 1.85">미독고 PD님들을 만나고 나서야<br>'방법'이 있다는 걸 알았습니다.</p>
+<p style="margin: 18px 0 0; color: #e6e6e6; font-size: 17px; line-height: 1.85">그 순서대로 따라갔고,<br>프로미스나인 곡 작업에 참여했습니다.<br>Kep1er·CRAVITY 무대 편곡도 맡았습니다.</p>
+<p style="margin: 18px 0 0; font-size: 20px; font-weight: 900; color: #7be8d6">지금은 음악으로 먹고삽니다.</p>
+<div style="margin-top: 18px; color: #8c8c8c; font-size: 14px">READYMADE · 현재 미독고 강사</div>
+</div>
+<img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-06.jpg?v=1207" loading="lazy" alt="READYMADE 프로필 사진" style="flex: 0 1 300px; min-width: 0; width: 300px; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 18%; display: block; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect">
+</div>
+<div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 18px; font-size: 15px"><div style="color: #7be8d6; letter-spacing: 2px">★★★★★</div>발매된 곡을 하나하나 디테일하게 설명해주셔서, 퀄리티에 대한 이해도가 …<div style="color: #8c8c8c; font-size: 13px; margin-top: 6px">이** · 2026.04</div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 18px; font-size: 15px"><div style="color: #7be8d6; letter-spacing: 2px">★★★★★</div>실제 프로젝트 기반으로 설명해줘서 막혀 있던 부분이 정확히 정리됐습니다 …<div style="color: #8c8c8c; font-size: 13px; margin-top: 6px">김** · 2026.02</div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; padding: 18px; font-size: 15px"><div style="color: #7be8d6; letter-spacing: 2px">★★★★★</div>저는 사실 미디 초보에 가까운데 세럼 관련해서 꼭 필요한 기능들 위주로 …<div style="color: #8c8c8c; font-size: 13px; margin-top: 6px">y*** · 2026.02</div></div>
+</div>
+<div style="text-align: center; margin-top: 28px"><a href="https://makemdg01.imweb.me/38" style="display: inline-block; border: 1px solid #7be8d6; color: #7be8d6; text-decoration: none; padding: 13px 26px; border-radius: 999px; font-weight: 700">후기 전부 확인하러 가기 →</a></div>
+</section>
+
+<!-- 4. NILD 이야기 (자청 문법, 글로만) -->
+<section style="background: #0a0a0a; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a">
+<div style="max-width: 1040px; margin: 0 auto; padding: 88px 22px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start">
+<aside class="nild-aside" style="flex: 0 1 300px; min-width: 0">
+<img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-07.jpg?v=1207" loading="lazy" alt="NILD 프로필 사진" style="display: block; width: 100%; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px">
+<div style="margin-top: 16px; font-size: 24px; font-weight: 900; color: #fff">NILD</div>
+<div style="margin-top: 2px; color: #7be8d6; font-size: 14px">K-POP 프로듀서 · FIILD · 미독고 대표</div>
+</aside>
+<div style="flex: 1 1 480px; min-width: 0; max-width: 640px; font-size: 18px; line-height: 1.9; color: #e6e6e6">
+<p style="margin: 0 0 36px; font-size: 22px; font-weight: 700; color: #fff">안녕하세요, NILD입니다.</p>
+<p style="margin: 0 0 30px">저는 중학교 3학년 때<br><b style="color: #fff">'나도 저런 음악을 만들 수 있을까?'<br>'왜 나는 이렇게 재능이 없을까?'<br>'도대체 작곡가는 어떻게 되는 걸까?'<br>'내 음악은 왜 기성곡 같은 사운드가 안 나올까?'</b><br>고민하던 평범한 학생이었습니다.</p>
+<p style="margin: 0 0 30px">음악을 진지하게 하겠다고 마음먹은 뒤에도<br>음악으로는 한 푼도 벌지 못했습니다.</p>
+<p style="margin: 0 0 30px">낮에는 맥도날드에서, 밤에는 이자카야에서<br>서빙을 하며 주 7일을 일했습니다.<br>그런 저에게 음악으로 먹고사는 미래는<br>없어 보였습니다.</p>
+<p style="margin: 0 0 30px">알바를 할수록 음악할 시간은 점점 줄었고,<br>쪼갠 시간으로 작업하는 것도 많이 지쳐 있었습니다.<br>이렇게는 안 되겠다 싶었습니다.</p>
+<p style="margin: 0 0 30px">단순히 음악을 만드는 걸 넘어,<br><b style="color: #fff">어떻게 하면 음악으로 먹고살 수 있을지</b>를 고민하기 시작했습니다.<br>데모도 만들고, 리믹스도 하고,<br>유튜브도, 사운드클라우드도 해봤습니다.<br>음악으로 할 수 있는 건 다 해봤습니다.</p>
+<p style="margin: 0 0 30px">그러면서 K-POP 작업을 하게 됐고,<br>Hearts2Hearts, NCT WISH, ZEROBASEONE, 오마이걸 등의<br>곡에도 참여했습니다.</p>
+<div style="display: flex; gap: 12px; margin: -6px 0 40px"><figure style="margin: 0; flex: 0 1 112px; min-width: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-08.jpg?v=1207" loading="lazy" alt="Hearts2Hearts 앨범 커버" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px"><figcaption style="margin-top: 6px; color: #b3b3b3; font-size: 13px; line-height: 1.4">Hearts2Hearts</figcaption></figure><figure style="margin: 0; flex: 0 1 112px; min-width: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-09.jpg?v=1207" loading="lazy" alt="NCT WISH 앨범 커버" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px"><figcaption style="margin-top: 6px; color: #b3b3b3; font-size: 13px; line-height: 1.4">NCT WISH</figcaption></figure><figure style="margin: 0; flex: 0 1 112px; min-width: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-10.jpg?v=1207" loading="lazy" alt="ZEROBASEONE 앨범 커버" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px"><figcaption style="margin-top: 6px; color: #b3b3b3; font-size: 13px; line-height: 1.4">ZEROBASEONE</figcaption></figure></div>
+<div style="margin: 8px 0 44px; padding: 36px 20px 24px; border-radius: 16px; background: #000; border: 1px solid #262626; text-align: center">
+<div style="color: #b3b3b3; font-size: 16px">음악으로 받은 돈 · 2024년부터 지금까지</div>
+<div style="margin-top: 6px; font-size: clamp(38px, 9vw, 72px); font-weight: 900; line-height: 1.15; letter-spacing: -2px; color: #7be8d6; font-variant-numeric: tabular-nums">2억 원 이상</div>
+<img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-11.jpg?v=1207" loading="lazy" alt="한국음악저작권협회 월별 실지급액 34개월 캡처 모음" style="display: block; margin: 22px auto 0; width: 100%; max-width: 640px; border-radius: 8px; opacity: .85">
+<img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-12.jpg?v=1207" loading="lazy" alt="통장 입금 내역 검색 합계 — KMR 25,742,354원, 크리에 51,154,399원, 모노트리 22,180,368원, 퓨쳐 34,131,414원" style="display: block; margin: 10px auto 0; width: 100%; max-width: 640px; border-radius: 8px; opacity: .85">
+<p style="margin: 22px 0 0; color: #b3b3b3; font-size: 15px; line-height: 1.7">큰 금액은 아니고, 저도 그렇게 대단한 작곡가는 아닙니다.<br>하지만 제 노하우로 많은 제자 분들이<br><b style="color: #fff">음악으로 생계를 유지할 수 있게 되었습니다.</b><br>음악이 취미에서 수익이 되는 일로 바뀌는 방법, 그대로 공개합니다.</p>
+</div>
+<p style="margin: 0 0 30px">음악을 취미가 아니라 사업으로 바라보기 시작하면서<br>많은 게 바뀌었습니다.<br><b style="color: #fff">재능이 생긴 게 아니었습니다.<br>방법을 알게 된 겁니다.</b></p>
+<p style="margin: 0 0 30px"><b style="color: #fff">근데 사실 저는 원래 아티스트가 하고 싶었습니다.</b><br>K-POP을 하기 전, 제 앨범도 내봤습니다.<br>하지만 아무도 듣지 않았습니다.</p>
+<figure style="margin: 0 0 40px"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-13.jpg?v=1207" loading="lazy" alt="NILD 이름으로 발매했던 앨범들 — Summer Breeze, nild's zone, Winter Story, Outrun, If U" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #262626"><figcaption style="margin-top: 10px; color: #8c8c8c; font-size: 13px">K-POP 작업 전, NILD 이름으로 냈던 앨범들 · 2020~2022</figcaption></figure>
+<p style="margin: 0 0 30px">그런데 음악을 사업으로 바라보게 된 뒤<br>다시 제 음악을 시작했을 때는 달랐습니다.<br>듀오 FIILD로 데뷔한 지 <b style="color: #7be8d6">3개월 만에</b> 4.3만 팔로워를 만들었습니다.<br><b style="color: #fff">같은 사람이, 방법만 바꿔 다시 해본 결과입니다.</b></p>
+<p style="margin: 0 0 30px">이 강의는 '미디 작곡'에 대한 강의이지만,<br>사실 <b style="color: #7be8d6">'음악으로 먹고사는 법'</b>에 대한 강의라고 생각합니다.<br>제가 겪은 시간들을 통해 얻은 노하우,<br>그 방법을 그대로 공개합니다.</p>
+<p style="margin: 0">저도 아직 대단한 사람은 아닙니다.<br>다만 예전의 저처럼, 음악을 놓지 못한 채<br>막막해하는 분들에게 도움이 되길 바랄 뿐입니다.</p>
+</div>
+</div>
+<div style="max-width: 1000px; margin: 0 auto; padding: 0 20px 88px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-14.jpg?v=1207" loading="lazy" alt="FIILD 인스타그램 프로필 — 팔로워 4.3만" style="width: 100%; border-radius: 12px; border: 1px solid #262626; display: block"><figcaption style="margin-top: 10px; color: #8c8c8c; font-size: 13px">@fiild.official · 2026년 12월 기준</figcaption></figure>
+<div style="flex: 1 1 300px; min-width: 0">
+<div style="color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• FIILD</div>
+<div style="font-size: 26px; font-weight: 900; margin-top: 8px; line-height: 1.35">데뷔 3개월 만에,<br>팔로워 4.3만</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="border: 1px solid #333; border-radius: 999px; padding: 6px 14px; font-size: 14px">Bad For Me</span>
+<span style="border: 1px solid #333; border-radius: 999px; padding: 6px 14px; font-size: 14px">Serein</span>
+<span style="border: 1px solid #333; border-radius: 999px; padding: 6px 14px; font-size: 14px">Whatever happens, happens</span>
+<span style="border: 1px solid #333; border-radius: 999px; padding: 6px 14px; font-size: 14px">Somewhere Unknown</span>
+<span style="border: 1px solid #333; border-radius: 999px; padding: 6px 14px; font-size: 14px">Orbital</span>
+</div>
+<div style="margin-top: 22px; color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• K-POP</div>
+<div style="margin-top: 8px; color: #e6e6e6; font-size: 16px">Hearts2Hearts · NCT WISH · ZEROBASEONE · 오마이걸</div>
+<a href="https://linktr.ee/fiildmp3" style="display: inline-block; margin-top: 20px; font-weight: 700; text-decoration: none">FIILD 노래 들어보기 →</a>
+</div>
+</div>
+</section>
+
+<!-- 3. 비싼 강의 -->
+<section style="max-width: 820px; margin: 0 auto; padding: 56px 20px; text-align: center">
+<h2 style="margin: 0; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.4; font-weight: 900">솔직히, 미디독학고수는<br>저렴한 강의가 아닙니다.</h2>
+<p style="margin: 18px 0 0; color: #b3b3b3; font-size: 17px">그런데도 1,000건 넘게 팔리는 동안 별점 5.0을 지켰습니다.<br>사람들이 왜 이 강의를 좋아하는지, 이유는 세 가지입니다.</p>
+<p style="margin: 18px 0 0; font-size: 15px"><a href="#fit">먼저 '이 강의가 나한테 도움이 될까?'부터 확인하기 ↓</a></p>
+</section>
+
+<!-- 4.5 소개 영상 -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 56px 20px 0">
+<div style="position: relative; border-radius: 20px; overflow: hidden; background: #111; aspect-ratio: 16 / 9">
+<iframe id="mdgIntroVideo" title="MDG 소개 영상" data-src="https://player.vimeo.com/video/1240196196?title=0&byline=0&portrait=0&dnt=1" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
+</div>
+</section>
+
+<!-- 5. 세 가지 이유 -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 88px 20px 40px">
+<div style="text-align: center"><div style="color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• WHY MDG</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.3">사람들이 이 강의를 좋아하는 세 가지 이유</h2></div>
+
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0"><div style="font-size: 44px; font-weight: 900; color: #7be8d6; line-height: 1">01</div><h3 style="margin: 10px 0 0; font-size: 26px; line-height: 1.35">결과로 증명한 사람들이 가르칩니다</h3><p style="margin: 12px 0 0; color: #b3b3b3">강의만 찍는 사람이 아니라, 지금도 곡을 만들고 팔고 있는 현역 프로듀서들입니다.</p></div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; overflow: hidden"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-07.jpg?v=1207" loading="lazy" alt="NILD 프로필 사진" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"><div style="padding: 18px"><div style="font-weight: 900; font-size: 20px">NILD</div><div style="color: #7be8d6; font-size: 13px; margin-top: 4px">K-POP · 장르 복합</div><div style="color: #b3b3b3; font-size: 14px; margin-top: 10px">Hearts2Hearts, NCT WISH, ZEROBASEONE, 오마이걸 참여 · FIILD</div><div style="margin-top: 12px; display: flex; gap: 6px"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-08.jpg?v=1207" loading="lazy" alt="Hearts2Hearts 앨범 커버" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; display: block"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-09.jpg?v=1207" loading="lazy" alt="NCT WISH 앨범 커버" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; display: block"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-10.jpg?v=1207" loading="lazy" alt="ZEROBASEONE 앨범 커버" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; display: block"></div></div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; overflow: hidden"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-15.jpg?v=1207" loading="lazy" alt="HARING 프로필 사진" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"><div style="padding: 18px"><div style="font-weight: 900; font-size: 20px">HARING</div><div style="color: #7be8d6; font-size: 13px; margin-top: 4px">K-POP · 전자음악</div><div style="color: #b3b3b3; font-size: 14px; margin-top: 10px">RIIZE, aespa, tripleS 참여 · 글로벌 아티스트 콜라보 (Will Not Fear, JP, sokodomo, viceversa, Untell)</div><div style="margin-top: 12px; display: flex; gap: 6px"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-16.jpg?v=1207" loading="lazy" alt="RIIZE 앨범 커버" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; display: block"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-17.jpg?v=1207" loading="lazy" alt="aespa 앨범 커버" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; display: block"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-18.jpg?v=1207" loading="lazy" alt="tripleS 앨범 커버" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; display: block"></div></div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; overflow: hidden"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-06.jpg?v=1207" loading="lazy" alt="READYMADE 프로필 사진" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"><div style="padding: 18px"><div style="font-weight: 900; font-size: 20px">READYMADE</div><div style="color: #7be8d6; font-size: 13px; margin-top: 4px">힙합 · R&amp;B</div><div style="color: #b3b3b3; font-size: 14px; margin-top: 10px">프로미스나인 곡 작업 참여 · Kep1er, CRAVITY 무대편곡</div><div style="margin-top: 12px; display: flex; gap: 6px"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-19.jpg?v=1207" loading="lazy" alt="프로미스나인 앨범 커버" style="width: 44px; height: 44px; border-radius: 6px; object-fit: cover; display: block"></div></div></div>
+</div>
+</div>
+
+<div style="margin-top: 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0"><div style="font-size: 44px; font-weight: 900; color: #7be8d6; line-height: 1">02</div><h3 style="margin: 10px 0 0; font-size: 26px; line-height: 1.35">만드는 법에서 끝나지 않습니다.<br>음악으로 돈 버는 구조까지 알려드립니다</h3><p style="margin: 12px 0 0; color: #b3b3b3">나를 브랜딩하는 법, SNS로 일이 들어오게 만드는 법, 내 곡을 파는 법. 다들 실력이 부족해서가 아니라 이걸 몰라서 못 합니다. 돈은 프로만 버는 게 아닙니다. 방법을 아는 사람이 법니다.</p></div>
+<figure style="flex: 2 1 520px; min-width: 0; margin: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-20.jpg?v=1207" loading="lazy" alt="음악 수익화 강좌 썸네일" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block"><figcaption style="margin-top: 10px; color: #b3b3b3; font-size: 14px">신규 · 음악 수익화 강좌 [공개일]</figcaption></figure>
+</div>
+
+<div style="margin-top: 64px">
+<div style="font-size: 44px; font-weight: 900; color: #7be8d6; line-height: 1">03</div><h3 style="margin: 10px 0 0; font-size: 26px; line-height: 1.35">1년 회원은 혼자 두지 않습니다</h3><p style="margin: 12px 0 0; color: #b3b3b3">강의만 주고 끝나는 게 아니라, 음악하는 나를 브랜딩하는 법까지 같이 잡아드립니다.</p>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 22px"><div style="font-weight: 700; font-size: 18px">첫 결제 때, 1:1로 한 번 짚어드립니다</div><div style="color: #b3b3b3; font-size: 15px; margin-top: 8px">시작하는 시점에 지금 내 위치와 앞으로 갈 방향, 나를 어떻게 브랜딩할지까지 한 번 제대로 잡아드립니다.</div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 22px"><div style="font-weight: 700; font-size: 18px">정밀 레벨 진단</div><div style="color: #b3b3b3; font-size: 15px; margin-top: 8px">지금 뭘 공부해야 할지, 내 레벨이 어디쯤인지 모르겠는 애매한 부분까지 확실하게 짚어드립니다.</div></div>
+<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 22px"><div style="font-weight: 700; font-size: 18px">분기마다 체크</div><div style="color: #b3b3b3; font-size: 15px; margin-top: 8px">그다음부터는 3개월에 한 번, 처음 잡은 방향대로 가고 있는지 체크해드립니다.</div></div>
+</div>
+</div>
+</section>
+
+<!-- 7. 무료 영상 -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 40px 20px">
+<div style="text-align: center"><div style="color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• FREE VIDEOS</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(24px, 3.6vw, 34px); font-weight: 900">결제 전에, 무료 영상부터 들어보세요</h2>
+<p style="margin: 12px auto 0; color: #b3b3b3; max-width: 600px">무료가 이 정도면, 유료가 어떤지는 짐작하실 수 있을 거예요.</p></div>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<a href="https://www.youtube.com/watch?v=2l_ZjJkdqpg" style="text-decoration: none; color: #fff; background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 20px; display: block"><div style="aspect-ratio: 16 / 9; background: #141414; border-radius: 8px; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7be8d6" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4z"></path></svg></div><div style="margin-top: 12px; font-weight: 700">99%가 모르는 작곡가·음악인으로 살아남는 현실적인 방법</div></a>
+<a href="https://www.youtube.com/watch?v=vkLbWfmzcPg" style="text-decoration: none; color: #fff; background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 20px; display: block"><div style="aspect-ratio: 16 / 9; background: #141414; border-radius: 8px; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7be8d6" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4z"></path></svg></div><div style="margin-top: 12px; font-weight: 700">초보 작곡 공부 순서 · 현역 작곡가가 다시 시작한다면</div></a>
+<a href="https://www.youtube.com/watch?v=PsFXRma7O5c" style="text-decoration: none; color: #fff; background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 20px; display: block"><div style="aspect-ratio: 16 / 9; background: #141414; border-radius: 8px; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7be8d6" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4z"></path></svg></div><div style="margin-top: 12px; font-weight: 700">작곡 실력 초고속으로 올렸던 공부 방법</div></a>
+<a href="https://www.youtube.com/watch?v=-iQKG5SjHDs" style="text-decoration: none; color: #fff; background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 20px; display: block"><div style="aspect-ratio: 16 / 9; background: #141414; border-radius: 8px; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7be8d6" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M10 8l6 4-6 4z"></path></svg></div><div style="margin-top: 12px; font-weight: 700">세럼 사운드 디자인 · 유료 특강 풀버전</div></a>
+</div>
+<div style="text-align: center; margin-top: 28px"><a href="https://makemdg01.imweb.me/42" style="display: inline-block; border: 1px solid #7be8d6; color: #7be8d6; text-decoration: none; padding: 13px 26px; border-radius: 999px; font-weight: 700">강의 예제 들어보러 가기 →</a></div>
+</section>
+
+<!-- 8. 도움 되는 분 / 아닌 분 -->
+<section id="fit" style="max-width: 1100px; margin: 0 auto; padding: 72px 20px 40px">
+<h2 style="margin: 0; text-align: center; font-size: clamp(24px, 3.6vw, 34px); font-weight: 900">이 강의, 나한테 도움이 될까?</h2>
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+<div style="background: #0d0d0d; border: 1px solid #7be8d6; border-radius: 12px; padding: 26px"><div style="color: #7be8d6; font-weight: 900; font-size: 18px">이런 분께 맞습니다</div>
+<ul style="margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px"><li>독학 중인데 뭘 먼저 공부해야 할지 모르겠는 분</li><li>곡은 만드는데 돈으로 이어지지 않는 분</li><li>발매·SNS로 음악 수입 구조를 만들고 싶은 분</li><li>1년은 꾸준히 해볼 마음이 있는 분</li></ul></div>
+<div style="background: #140b0b; border: 1px solid #ff6b6b; border-radius: 12px; padding: 26px"><div style="font-weight: 900; font-size: 18px; color: #ff7a7a">이런 분께는 맞지 않습니다</div>
+<ul style="margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #b3b3b3"><li>강의만 들으면 바로 돈을 벌 거라 기대하는 분</li><li>한 달 안에 결과를 원하는 분</li><li>직접 만들지 않고 보기만 할 분</li></ul></div>
+</div>
+<p style="max-width: 760px; margin: 28px auto 0; text-align: center; color: #b3b3b3; font-size: 15px">강의를 듣는다고 바로 돈을 벌 수 있는 건 아닙니다. 저희가 드리는 건 방법과 순서입니다. 혼자 몇 년 헤맬 길을 줄여 드리는 것, 그게 저희가 약속할 수 있는 것입니다.</p>
+</section>
+
+<!-- 8.5 레벨 테스트 (기존 유지) -->
+<section id="level" style="max-width: 1000px; margin: 0 auto; padding: 72px 20px 24px">
+<div style="text-align: center"><div style="color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• LEVEL TEST</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(34px, 6vw, 64px); font-weight: 900; letter-spacing: -1px; line-height: 1.15"><span style="background: linear-gradient(90deg, #5ee6e0, #7cf3a6); -webkit-background-clip: text; background-clip: text; color: transparent">무료 레벨 테스트</span></h2>
+<p style="margin: 16px 0 0; color: #b3b3b3; font-size: 16px">지금 내 레벨과 어울리는 구독 플랜을 바로 확인해보세요</p></div>
+<div style="margin-top: 44px; font-size: 22px; font-weight: 900"><span style="color: #8c8c8c; font-size: 16px; margin-right: 8px">Q1</span>지금 내 수준은 어느 정도인가요?</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" data-k="q1" data-v="beg" class="opt" style="flex: 1 1 260px; text-align: left; cursor: pointer; font-family: inherit; color: #fff; background: transparent; border: 1px solid #2e2e35; border-radius: 999px; padding: 16px 26px; min-height: 52px; font-size: 16px"><b style="font-size: 17px; margin-right: 10px">입문</b><span style="color: #b3b3b3">이제 막 시작했어요</span></button>
+<button type="button" data-k="q1" data-v="mid" class="opt" style="flex: 1 1 260px; text-align: left; cursor: pointer; font-family: inherit; color: #fff; background: transparent; border: 1px solid #2e2e35; border-radius: 999px; padding: 16px 26px; min-height: 52px; font-size: 16px"><b style="font-size: 17px; margin-right: 10px">중급</b><span style="color: #b3b3b3">곡은 완성해봤어요</span></button>
+<button type="button" data-k="q1" data-v="adv" class="opt" style="flex: 1 1 260px; text-align: left; cursor: pointer; font-family: inherit; color: #fff; background: transparent; border: 1px solid #2e2e35; border-radius: 999px; padding: 16px 26px; min-height: 52px; font-size: 16px"><b style="font-size: 17px; margin-right: 10px">고급</b><span style="color: #b3b3b3">발매·활동 경험이 있어요</span></button>
+
+</div>
+<div style="margin-top: 36px; font-size: 22px; font-weight: 900"><span style="color: #8c8c8c; font-size: 16px; margin-right: 8px">Q2</span>가장 큰 목표는 무엇인가요?</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" data-k="q2" data-v="art" class="opt" style="flex: 1 1 260px; text-align: left; cursor: pointer; font-family: inherit; color: #fff; background: transparent; border: 1px solid #2e2e35; border-radius: 999px; padding: 16px 26px; min-height: 52px; font-size: 16px"><b style="font-size: 17px; margin-right: 10px">아티스트</b><span style="color: #b3b3b3">내 음악 내기</span></button>
+<button type="button" data-k="q2" data-v="inc" class="opt" style="flex: 1 1 260px; text-align: left; cursor: pointer; font-family: inherit; color: #fff; background: transparent; border: 1px solid #2e2e35; border-radius: 999px; padding: 16px 26px; min-height: 52px; font-size: 16px"><b style="font-size: 17px; margin-right: 10px">수익화</b><span style="color: #b3b3b3">음악으로 돈 벌기</span></button>
+<button type="button" data-k="q2" data-v="kpop" class="opt" style="flex: 1 1 260px; text-align: left; cursor: pointer; font-family: inherit; color: #fff; background: transparent; border: 1px solid #2e2e35; border-radius: 999px; padding: 16px 26px; min-height: 52px; font-size: 16px"><b style="font-size: 17px; margin-right: 10px">케이팝</b><span style="color: #b3b3b3">케이팝 작곡가 데뷔</span></button>
+
+</div>
+<div id="result" style="display:none">
+<div style="margin-top: 32px; background: #0d0d0d; border: 1px solid #7be8d6; border-radius: 16px; padding: 28px">
+<div style="color: #7be8d6; font-size: 13px; font-weight: 700">결과 · <span id="lvLabel"></span> × <span id="goalLabel"></span></div>
+<div style="font-size: 22px; font-weight: 900; margin-top: 6px"><span id="lvMsg"></span></div>
+<div style="margin-top: 16px; color: #b3b3b3; font-size: 14px">먼저 들어보면 좋은 강좌</div>
+<ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px" id="recsUl"></ul>
+<div style="margin-top: 16px; color: #b3b3b3; font-size: 14px">지금 바로 볼 수 있는 장르 특강</div>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px"><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">K-pop</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Hip-hop</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Cyber Punk</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Mid Tempo</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Future Bass</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Future House</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Bass House</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Garage</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Nu Disco</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Serum</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Diva</span></div>
+<p style="margin: 18px 0 0; color: #e6e6e6; font-size: 15px">어느 단계든 음악은 하루아침에 되지 않아요. 1:1 방향 코칭과 정밀 진단이 들어 있는 <b style="color: #7be8d6">1년 구독</b>을 추천해요.</p>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#price" style="text-decoration: none; font-weight: 900; padding: 13px 24px; border-radius: 999px; background: linear-gradient(90deg, #5ee6e0, #7cf3a6); color: #000; box-shadow: 0 0 28px rgba(110,240,200,.35)">플랜 보기</a>
+<a href="https://pf.kakao.com/_kWFzG/chat" style="text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 999px; background: #fae54a; color: #000">카톡으로 결과 상담받기</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 9. 가격 -->
+<section id="price" style="max-width: 1240px; margin: 0 auto; padding: 72px 20px 40px">
+<div style="text-align: center">
+<h2 style="margin: 0; font-size: clamp(28px, 4.6vw, 46px); line-height: 1.3; font-weight: 900">월 <span id="hN1" style="color: #7be8d6">19만원</span>으로,<br>어쩌면 인생이 바뀔지도 모릅니다</h2>
+<p style="margin: 24px auto 0; max-width: 720px; color: #fff; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.6">미독고 PD들에게 배운 많은 제자들이<br><span style="color: #7be8d6">지금 음악으로 생계를 꾸리고 있습니다.</span></p>
+<p style="margin: 14px auto 0; max-width: 680px; color: #e6e6e6; font-size: 17px">그 방법을 알 수 있는 값이 <b id="hN2" style="color: #fff">한 달 19만원</b>입니다.<br>그래도 비싸게 느껴지신다면, 지금은 때가 아닐 수도 있습니다.</p>
+</div>
+
+<div class="plans4">
+<div class="plan-m pc pc-side">
+<div class="pc-tag">1 MONTH</div>
+<div class="pc-name">1개월 <span style="font-size: 12px; color: #b3b3b3; border: 1px solid #666; border-radius: 999px; padding: 2px 8px; vertical-align: middle">STARTER</span></div>
+<div class="pc-desc">부담 없이 한 달만 시작해보고 싶은 분께</div>
+<div class="pc-price"><span class="pc-num">39만원</span><span class="pc-unit">/ 월</span></div>
+<div class="pc-pill"><b style="color: #b3b3b3">부담 없이</b><span>한 달만 체험해보기</span></div>
+<div class="pc-total">1개월간 모든 강의 무제한 시청</div>
+<ul class="pc-list pc-muted"><li>전체 강의 무제한 · 매주 새 강의</li><li>1:1 코칭·정밀 진단은 1년 구독 전용</li></ul>
+<a id="buyM" href="#price" class="pc-btn pc-btn-line">1개월 구독 시작하기</a>
+</div>
+<div class="plan-y pc pc-main">
+<div class="pc-badge">추천 · BEST</div>
+<div class="pc-name">1년</div>
+<div class="pc-desc">끝까지 가는 사람을 위한 선택</div>
+<div id="yWasLbl" style="color: #8c8c8c; font-size: 13px; margin-top: 22px">정가 (1개월권 × 12)</div>
+<div id="yStrike" style="color: #ff4d4f; text-decoration: line-through; text-decoration-thickness: 3px; font-size: 36px; font-weight: 900; line-height: 1.25">4,680,000원</div>
+<div class="pc-price" style="margin-top: 2px"><span id="yNum" class="pc-num" style="color: #7be8d6">19만원</span><span class="pc-unit">/ 월</span></div>
+<div class="pc-pill" id="ySave"><b style="color: #ff6b6b">51% 할인</b><span>1개월권 대비 240만원 절약</span></div>
+<div class="pc-total" id="yTotal"><span class="nw">12개월 총 228만원 ·</span> <span class="nw">12개월 무이자 할부</span></div>
+<div id="yHot" class="yhot" style="display: none"><span class="nw">🔥 오픈 게릴라 ·</span> <span class="nw">12/9(수) 23:59 마감</span><span id="yLeft"></span></div>
+<ul class="pc-list"><li>전체 강의 무제한 · 매주 새 강의</li><li><b style="color: #7be8d6">첫 결제 때 1:1 방향·브랜딩 코칭</b></li><li><b style="color: #7be8d6">정밀 레벨 진단</b></li><li>분기마다 체크</li></ul>
+<a id="buyY" href="#price" class="pc-btn pc-btn-fill">1년 구독 시작하기</a>
+</div>
+<div class="plan-h pc pc-side">
+<div class="pc-tag">6 MONTHS</div>
+<div class="pc-name">6개월</div>
+<div class="pc-desc">반년 동안 집중해서 배우고 싶은 분께</div>
+<div class="pc-price"><span class="pc-num">25만원</span><span class="pc-unit">/ 월</span></div>
+<div class="pc-pill"><b style="color: #ff6b6b">36% 할인</b><span>1개월권 대비 84만원 절약</span></div>
+<div class="pc-total">6개월 총 150만원</div>
+<ul class="pc-list pc-muted"><li>전체 강의 무제한 · 매주 새 강의</li><li>1:1 코칭·정밀 진단은 1년 구독 전용</li></ul>
+<a id="buyH" href="#price" class="pc-btn pc-btn-line">6개월 구독 시작하기</a>
+</div>
+<div class="plan-p pc pc-side">
+<div class="pc-tag">PRO PACK</div>
+<div class="pc-name">1년 + 프로팩 <span style="font-size: 12px; color: #ffd84a; border: 1px solid #ffd84a; border-radius: 999px; padding: 2px 8px; vertical-align: middle">PREMIUM</span></div>
+<div class="pc-desc">작업 방향을 분기마다 직접 잡고 싶은 분께</div>
+<div class="pc-price"><span class="pc-num">299만원</span></div>
+<div class="pc-pill"><b style="color: #ffd84a">분기별 상담</b><span>연 4회 작업 방향 점검</span></div>
+<div class="pc-total">1년 · 1회 결제</div>
+<ul class="pc-list"><li><b style="color: #7be8d6">1년 구독 전체 포함</b></li><li>전체 강의 무제한 · 매주 새 강의</li><li>첫 결제 때 1:1 방향·브랜딩 코칭, 정밀 레벨 진단</li><li><b style="color: #7be8d6">미공개 프로젝트 파일 전체 제공</b></li><li><b style="color: #7be8d6">분기별 1회, 연 4회 작업 방향 상담</b></li></ul>
+<a id="buyP" href="#price" class="pc-btn pc-btn-line">프로팩 문의하기</a>
+</div>
+</div>
+<p style="text-align: center; color: #8c8c8c; font-size: 13px; margin: 18px 0 0">1년 구독권 최대 12개월 무이자 할부 — 할부 수수료는 MDG가 부담합니다.</p>
+<p id="yNote" style="display: none; text-align: center; color: #8c8c8c; font-size: 13px; margin: 8px 0 0">오픈 게릴라 할인은 1년 구독에만 적용되며, 마감 후 정상가(월 19만원, 총 228만원)로 돌아갑니다.</p>
+</section>
+
+<!-- 10. 약속 -->
+<section style="max-width: 820px; margin: 0 auto; padding: 72px 20px 40px; text-align: center">
+<h2 style="margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.35; font-weight: 900">방법은 분명히 있습니다.<br><span style="color: #7be8d6">저희가 알려드리겠습니다.</span></h2>
+<p style="margin: 20px auto 0; max-width: 640px; color: #e6e6e6; font-size: 17px">1년 동안 안내해 드린 순서대로 꾸준히 잘 따라오셨는데도 방향이 잡히지 않는다면, 미독고 PD들을 직접 찾아와 주세요. 어디서 막혔는지 끝까지 같이 다시 짚어드리겠습니다.</p>
+<a href="#price" style="display: inline-block; margin-top: 30px; background: linear-gradient(90deg, #5ee6e0, #7cf3a6); color: #000; box-shadow: 0 0 28px rgba(110,240,200,.35); text-decoration: none; font-weight: 900; padding: 16px 34px; border-radius: 999px; font-size: 17px">지금 1년 구독 시작하기</a>
+</section>
+
+<!-- 11. HONEST Q&A (기존 유지, 겹치는 질문 삭제) -->
+<section style="max-width: 960px; margin: 0 auto; padding: 72px 20px 40px">
+<div style="text-align: center"><div style="color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• HONEST Q&amp;A</div>
+<h2 style="margin: 14px 0 0; font-size: clamp(30px, 5vw, 52px); font-weight: 900; letter-spacing: -1px">결제 전에 다들 <span style="background: linear-gradient(90deg, #5ee6e0, #7cf3a6); -webkit-background-clip: text; background-clip: text; color: transparent">이걸 물어봐요</span></h2></div>
+<div style="margin-top: 36px; display: flex; flex-direction: column; gap: 12px">
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>K-POP 안 하는데 들어도 되나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">당연하죠. <b style="color: #fff">오히려 꼭 들으셔야 해요.</b> 곡을 완성하고, 알리고, 돈으로 바꾸는 원리는 장르와 상관없어요. NILD 대표도 K-POP 작업과 함께 듀오 FIILD로 아티스트 활동을 하고 있어요. 아티스트로 크는 법도 MDG에서 그대로 배웁니다.</p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>이거 들으면 곡 팔 수 있어요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8"><b style="color: #fff">무조건 팔린다고는 말할 수 없습니다.</b> 무조건 팔린다고 장담하는 곳이 있다면 오히려 더 경계하세요. 대신 팔리는 데모의 기준과 피칭 경로를, 지금 곡을 파는 사람들이 그대로 보여드립니다.</p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>유튜브로 공부하면 되는 거 아닌가요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">정보는 유튜브에 다 있어요. 없는 건 두 가지예요. <b style="color: #fff">"내 곡에 뭐가 문제인지" 말해줄 사람</b>, 그리고 <b style="color: #fff">뭘 먼저 할지 정해줄 순서.</b></p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>결제 전에 강의를 먼저 볼 수 있나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8"><b style="color: #fff">네, 유료 특강이던 세럼 강의 풀버전을 유튜브에 무료로 공개했어요.</b> 구독 상품은 결제 후 환불이 안 되는 만큼, <a href="https://www.youtube.com/watch?v=-iQKG5SjHDs">무료 세럼 강의</a>로 MDG 강의 스타일을 먼저 확인하고 결정하세요. 강의 예제도 가입 없이 들어볼 수 있어요.</p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>미디 경험이 없어도, 피아노를 못 쳐도 괜찮나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">네, 기초부터 시작하는 커리큘럼이 포함되어 있어 완전 입문자도 진행할 수 있어요. 필요한 이론은 곡을 만들어가는 과정 안에서 자연스럽게 익히게 됩니다.</p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>강의는 어떻게 보나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">모든 강의는 VOD로 제공돼요. PC와 모바일에서 원하는 시간에 언제든 볼 수 있고, 구독 중에는 전체 강의를 무제한으로 볼 수 있어요.</p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>새로운 강의도 추가되나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">네, 새로운 강의와 장르 특강이 매주 업데이트돼요. 구독 중이라면 추가 비용 없이 새 강의도 바로 볼 수 있어요.</p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>환불은 어떻게 되나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">구독 상품은 디지털 콘텐츠 특성상 결제 후 환불이 불가해요. 결제 전에 꼭 확인해 주세요. 다만 강의가 안내한 내용과 다르거나 제공되지 않은 경우에는 카카오톡 채널로 문의해 주시면 확인 후 도와드려요.</p></details>
+</div>
+</section>
+
+<!-- 12. 상담 (기존 유지) -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 40px 20px 120px">
+<div style="border-radius: 20px; border: 1px solid #14143a; background: radial-gradient(circle at 18% 40%, rgba(60,140,110,.25), transparent 40%), radial-gradient(circle at 85% 45%, rgba(60,140,110,.12), transparent 35%), #05051f; padding: 72px 24px; text-align: center">
+<div style="color: #7cf3a6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• CONTACT</div>
+<h2 style="margin: 16px 0 0; font-size: clamp(28px, 4.4vw, 46px); font-weight: 900; letter-spacing: -1px"><span style="color: #7cf3a6">미디독학고수에게</span> 문의하기</h2>
+<p style="margin: 16px 0 0; color: #b8b8c4; font-size: 16px">카카오톡 오픈채팅 "미디독학고수"로 편하게 문의해 주세요.</p>
+<a href="https://pf.kakao.com/_kWFzG/chat" style="display: inline-block; margin-top: 28px; text-decoration: none; font-weight: 900; padding: 16px 34px; border-radius: 999px; background: #7cf3a6; color: #000; box-shadow: 0 10px 30px rgba(120,60,200,.25)">카카오톡 문의하기</a>
+</div>
+</section>
+
+
+</div>
+<script>(function(){var f=document.getElementById("mdgIntroVideo");if(!f)return;if("IntersectionObserver"in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){f.src=f.getAttribute("data-src");o.disconnect()}},{rootMargin:"300px"}).observe(f)}else{f.src=f.getAttribute("data-src")}})();</script>
+<script>
+
+(function(){
+var msg={beg:'기초를 천천히 쌓아야 할 단계예요.',mid:'기초는 있지만, 다음 단계로 넘어가야 할 때예요.',adv:'이미 감각이 좋아서 디테일 업그레이드가 중요한 단계예요.'};
+var byL={beg:['Serum 특강','Hip-hop 장르 특강'],mid:['리드신스 메이킹 A to Z','Future House 장르 특강'],adv:['하우스 트랙 메이킹 · 실제 발매곡 해부','누디스코 심화 특강']};
+var byT={art:['DIGICORE 트랙 메이킹 특강'],inc:['음악 수익화 필승 전략'],kpop:['K-pop 장르 특강']};
+var LL={beg:'입문',mid:'중급',adv:'고급'},TL={art:'아티스트',inc:'수익화',kpop:'케이팝'};
+var st={};
+function render(){
+  document.querySelectorAll('.opt').forEach(function(b){var on=st[b.dataset.k]===b.dataset.v;b.style.background=on?'rgba(123,232,214,.14)':'transparent';b.style.borderColor=on?'#7be8d6':'#2e2e35';});
+  var r=document.getElementById('result');
+  if(st.q1&&st.q2){
+    var recs=byL[st.q1].concat(byT[st.q2]);if(st.q1==='adv'&&st.q2==='kpop')recs.push('케이팝 피칭 전략 강좌');
+    document.getElementById('lvLabel').textContent=LL[st.q1];document.getElementById('goalLabel').textContent=TL[st.q2];document.getElementById('lvMsg').textContent=msg[st.q1];
+    var ul=document.getElementById('recsUl');ul.innerHTML='';recs.forEach(function(n){var li=document.createElement('li');li.textContent=n;ul.appendChild(li);});
+    r.style.display='block';
+  } else r.style.display='none';
+}
+document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){st[b.dataset.k]=b.dataset.v;render();});});
+})();
+
+</script>
+<script>
+
+(function(){
+// 마감 시각은 날짜로 고정합니다. 방문자마다 다시 시작하는 가짜 타이머가 아닙니다.
+var END=new Date("2026-12-09T23:59:59+09:00").getTime();
+function $(i){return document.getElementById(i)}
+function p(n){return (n<10?"0":"")+n}
+function fmt(ms){var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return (d>0?d+"일 ":"")+p(h)+":"+p(m)+":"+p(x)}
+// 상단 띠: 고정 헤더 맨 위에 넣어 스크롤해도 함께 보이게 합니다
+var tpl=$('mdgBarTpl');
+function placeBars(){
+  if(!tpl||document.querySelector('.mdg-gbar-placed'))return;
+  var hs=document.querySelectorAll('._fixed_header_section');
+  if(!hs.length){var w=$('doz_header_wrap');hs=w?[w]:[];}
+  for(var i=0;i<hs.length;i++){var c=tpl.content.firstElementChild.cloneNode(true);c.classList.add('mdg-gbar-placed');c.addEventListener('click',goPrice);c.addEventListener('keydown',function(e){if(e.key==='Enter')goPrice(e)});hs[i].insertBefore(c,hs[i].firstChild);}
+}
+function goPrice(e){var pr=$('price');if(!pr)return;if(e)e.preventDefault();var hd=0;document.querySelectorAll('._fixed_header_section').forEach(function(h){var r=h.getBoundingClientRect();if(r.height>hd)hd=r.height});window.scrollTo({top:pr.getBoundingClientRect().top+window.pageYOffset-hd-10,behavior:'smooth'});}
+var ids=['hN1','hN2','yWasLbl','yStrike','yNum','ySave','yTotal'],normal={};
+ids.forEach(function(i){var e=$(i);if(e)normal[i]=e.innerHTML;});
+var ev={hN1:'15만원',hN2:'한 달 15만원',yWasLbl:'정가 (1개월권 × 12)',yStrike:'4,680,000원',yNum:'15만원',ySave:'<b style="color: #ff6b6b">61% 할인</b><span>1개월권 대비 288만원 절약</span>',yTotal:'<span class="nw">12개월 총 180만원 ·</span> <span class="nw">오픈 게릴라 할인가 ·</span> <span class="nw">12개월 무이자 할부</span>'};
+var state='';
+var SHOP='/shop_view?idx=';
+var LINKS={
+  m:SHOP+'14',      // 1개월 390,000원 (기존 상품)
+  h:SHOP+'30',      // 6개월 1,500,000원
+  yEvent:SHOP+'28', // 1년 게릴라 1,800,000원 (마감 전)
+  yNormal:SHOP+'9', // 1년 2,280,000원 (기존 상품, 마감 후)
+  p:SHOP+'29'       // 1년 + 프로팩 2,990,000원
+};
+function setLink(id,url){var a=$(id);if(!a)return;a.href=url||'#price';}
+setLink('buyM',LINKS.m);setLink('buyH',LINKS.h);setLink('buyP',LINKS.p);
+function apply(on){
+  var src=on?ev:normal;
+  ids.forEach(function(i){var e=$(i);if(e&&src[i]!==undefined)e.innerHTML=src[i];});
+  document.querySelectorAll('.mdg-gbar').forEach(function(b){b.classList.toggle('off',!on)});
+  var hot=$('yHot');if(hot)hot.style.display=on?'block':'none';
+  var note=$('yNote');if(note)note.style.display=on?'block':'none';
+  setLink('buyY',on?LINKS.yEvent:LINKS.yNormal);
+}
+function tick(){
+  placeBars();
+  var left=END-Date.now(),on=left>0;
+  if(state!==String(on)){state=String(on);apply(on);}
+  if(on){var t=fmt(left);document.querySelectorAll('.mdg-gtime').forEach(function(g){g.textContent=t});if($('yLeft'))$('yLeft').innerHTML='<small>마감까지 남은 시간</small>'+t;}
+}
+tick();setInterval(tick,1000);
+// 가격표가 보이는 동안 플로팅 구독 버튼을 숨겨 카드 문구를 가리지 않게 합니다
+var pr=$('price');
+if(pr&&'IntersectionObserver' in window){new IntersectionObserver(function(e){var fl=$('mdg-float-cta');if(fl)fl.classList.toggle('mdg-hide',e[0].isIntersecting)},{rootMargin:'-20% 0px -20% 0px'}).observe(pr);}
+})();
+
+</script>
