@@ -11,12 +11,12 @@
 .nw{white-space:nowrap}
 .pc-pill{display:inline-flex;flex-wrap:wrap;column-gap:6px;row-gap:2px}
 .pc-pill>*{white-space:nowrap}
-#price .plans4{margin-top:64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+#price .plans4{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .plan-m{order:1}.plan-h{order:2}.plan-y{order:3}.plan-p{order:4}
 .yhot{margin-top:14px;font-size:14px;font-weight:900;color:#000;background:#ffd84a;padding:12px 14px 10px;border-radius:12px;display:block;text-align:center;line-height:1.3}
 #yLeft{display:block;margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:30px;font-weight:900;letter-spacing:.02em;line-height:1.15}
 #yLeft small{font-size:13px;font-weight:900;display:block;opacity:.75}
-@media(max-width:1100px){#price .plans4{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-y{grid-column:1/-1;order:-1}}
+@media(max-width:1100px){#price .plans4{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-h{grid-column:1/-1;order:-1}}
 @media(max-width:620px){#price .plans4{grid-template-columns:1fr;gap:34px;margin-top:48px}.g-tag,.g-go{display:none}.g-msg{font-size:14px;white-space:normal;flex:1 1 auto}.g-time{font-size:20px;padding:4px 10px;flex:0 0 auto}#yLeft{font-size:32px}}
 .pc{flex:1 1 280px;min-width:0;position:relative;display:flex;flex-direction:column;border-radius:28px;box-sizing:border-box}
 .pc-side{margin-top:40px;padding:48px 28px 28px;background:linear-gradient(160deg,#1a1d1f 0%,#0d0d0d 65%);border:1px solid #2a2e30}
@@ -88,16 +88,6 @@ html{scroll-behavior:smooth}
 @media(max-width:640px){#mdgFloat{bottom:78px!important}}
 @media(prefers-reduced-motion:reduce){#mdgHome *{transition:none!important}}
 </style>
-<template id="mdgBarTpl">
-<!-- 0. 오픈 게릴라 상단 띠 -->
-<div class="mdg-gbar" role="link" tabindex="0" aria-label="오픈 게릴라 할인 가격표로 이동" style="cursor: pointer; z-index: 50; display: block; text-decoration: none; color: #000; background: linear-gradient(90deg, #5ee6e0, #7cf3a6); box-shadow: 0 2px 18px rgba(110,240,200,.25)">
-<div style="max-width: 1240px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; justify-content: center; gap: 8px 14px; font-weight: 900; line-height: 1.3">
-<span class="g-tag">OPEN SPECIAL</span><span class="g-msg"><span class="nw">🔥 오픈 게릴라 할인 ·</span> <span class="nw">1년권 월 15만원</span></span><span class="g-time mdg-gtime">--:--:--</span><span class="g-go">가격표 보기 ↓</span>
-</div>
-</div>
-
-
-</template>
 <div id="mdgPriceWrap">
 <div id="mdgHome">
 <div style="position:relative;height:0;z-index:3"><a href="#hook" style="position:absolute;left:50%;bottom:20px;transform:translateX(-50%);color:#ccc;text-decoration:none;font-size:13px;letter-spacing:.1em;white-space:nowrap;text-shadow:0 1px 6px #000">실제 리뷰부터 보세요 ↓</a></div>
@@ -205,7 +195,7 @@ html{scroll-behavior:smooth}
 <!-- 3. 비싼 강의 -->
 <section style="max-width: 820px; margin: 0 auto; padding: 56px 20px; text-align: center">
 <h2 style="margin: 0; font-size: clamp(24px, 3.6vw, 34px); line-height: 1.4; font-weight: 900">솔직히, 미디독학고수는<br>저렴한 강의가 아닙니다.</h2>
-<p style="margin: 18px 0 0; color: #b3b3b3; font-size: 17px">그런데도 1,000건 넘게 팔리는 동안 별점 5.0을 지켰습니다.<br>사람들이 왜 이 강의를 좋아하는지, 이유는 세 가지입니다.</p>
+<p style="margin: 18px 0 0; color: #b3b3b3; font-size: 17px">그런데도 1,000건 넘게 팔리는 동안 별점 5.0을 지켰습니다.<br>사람들이 왜 이 강의를 좋아하는지, 이유는 두 가지입니다.</p>
 <p style="margin: 18px 0 0; font-size: 15px"><a href="#fit">먼저 '이 강의가 나한테 도움이 될까?'부터 확인하기 ↓</a></p>
 </section>
 
@@ -220,7 +210,7 @@ html{scroll-behavior:smooth}
 <!-- 5. 세 가지 이유 -->
 <section style="max-width: 1100px; margin: 0 auto; padding: 88px 20px 40px">
 <div style="text-align: center"><div style="color: #7be8d6; font-size: 12px; letter-spacing: .24em; font-weight: 700">• WHY MDG</div>
-<h2 style="margin: 14px 0 0; font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.3">사람들이 이 강의를 좋아하는 세 가지 이유</h2></div>
+<h2 style="margin: 14px 0 0; font-size: clamp(26px, 4vw, 40px); font-weight: 900; line-height: 1.3">사람들이 이 강의를 좋아하는 두 가지 이유</h2></div>
 
 <div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <div style="flex: 1 1 300px; min-width: 0"><div style="font-size: 44px; font-weight: 900; color: #7be8d6; line-height: 1">01</div><h3 style="margin: 10px 0 0; font-size: 26px; line-height: 1.35">결과로 증명한 사람들이 가르칩니다</h3><p style="margin: 12px 0 0; color: #b3b3b3">강의만 찍는 사람이 아니라, 지금도 곡을 만들고 팔고 있는 현역 프로듀서들입니다.</p></div>
@@ -236,14 +226,6 @@ html{scroll-behavior:smooth}
 <figure style="flex: 2 1 520px; min-width: 0; margin: 0"><img src="https://raw.githubusercontent.com/shinjjango97/mdg-site-assets/main/home/home-20.jpg?v=1207d" loading="lazy" alt="음악 수익화 강좌 썸네일" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block"><figcaption style="margin-top: 10px; color: #b3b3b3; font-size: 14px">신규 · 음악 수익화 강좌 [공개일]</figcaption></figure>
 </div>
 
-<div style="margin-top: 64px">
-<div style="font-size: 44px; font-weight: 900; color: #7be8d6; line-height: 1">03</div><h3 style="margin: 10px 0 0; font-size: 26px; line-height: 1.35">1년 회원은 혼자 두지 않습니다</h3><p style="margin: 12px 0 0; color: #b3b3b3">강의만 주고 끝나는 게 아니라, 음악하는 나를 브랜딩하는 법까지 같이 잡아드립니다.</p>
-<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
-<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 22px"><div style="font-weight: 700; font-size: 18px">첫 결제 때, 1:1로 한 번 짚어드립니다</div><div style="color: #b3b3b3; font-size: 15px; margin-top: 8px">시작하는 시점에 지금 내 위치와 앞으로 갈 방향, 나를 어떻게 브랜딩할지까지 한 번 제대로 잡아드립니다.</div></div>
-<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 22px"><div style="font-weight: 700; font-size: 18px">정밀 레벨 진단</div><div style="color: #b3b3b3; font-size: 15px; margin-top: 8px">지금 뭘 공부해야 할지, 내 레벨이 어디쯤인지 모르겠는 애매한 부분까지 확실하게 짚어드립니다.</div></div>
-<div style="background: #0d0d0d; border: 1px solid #262626; border-radius: 12px; padding: 22px"><div style="font-weight: 700; font-size: 18px">분기마다 체크</div><div style="color: #b3b3b3; font-size: 15px; margin-top: 8px">그다음부터는 3개월에 한 번, 처음 잡은 방향대로 가고 있는지 체크해드립니다.</div></div>
-</div>
-</div>
 </section>
 
 <!-- 7. 무료 영상 -->
@@ -265,7 +247,7 @@ html{scroll-behavior:smooth}
 <h2 style="margin: 0; text-align: center; font-size: clamp(24px, 3.6vw, 34px); font-weight: 900">이 강의, 나한테 도움이 될까?</h2>
 <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
 <div style="background: #0d0d0d; border: 1px solid #7be8d6; border-radius: 12px; padding: 26px"><div style="color: #7be8d6; font-weight: 900; font-size: 18px">이런 분께 맞습니다</div>
-<ul style="margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px"><li>독학 중인데 뭘 먼저 공부해야 할지 모르겠는 분</li><li>곡은 만드는데 돈으로 이어지지 않는 분</li><li>발매·SNS로 음악 수입 구조를 만들고 싶은 분</li><li>1년은 꾸준히 해볼 마음이 있는 분</li></ul></div>
+<ul style="margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px"><li>독학 중인데 뭘 먼저 공부해야 할지 모르겠는 분</li><li>곡은 만드는데 돈으로 이어지지 않는 분</li><li>발매·SNS로 음악 수입 구조를 만들고 싶은 분</li><li>꾸준히 해볼 마음이 있는 분</li></ul></div>
 <div style="background: #140b0b; border: 1px solid #ff6b6b; border-radius: 12px; padding: 26px"><div style="font-weight: 900; font-size: 18px; color: #ff7a7a">이런 분께는 맞지 않습니다</div>
 <ul style="margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #b3b3b3"><li>강의만 들으면 바로 돈을 벌 거라 기대하는 분</li><li>한 달 안에 결과를 원하는 분</li><li>직접 만들지 않고 보기만 할 분</li></ul></div>
 </div>
@@ -298,8 +280,8 @@ html{scroll-behavior:smooth}
 <div style="margin-top: 16px; color: #b3b3b3; font-size: 14px">먼저 들어보면 좋은 강좌</div>
 <ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px" id="recsUl"></ul>
 <div style="margin-top: 16px; color: #b3b3b3; font-size: 14px">지금 바로 볼 수 있는 장르 특강</div>
-<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px"><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">K-pop</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Hip-hop</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Cyber Punk</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Mid Tempo</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Future Bass</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Future House</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Bass House</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Garage</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Nu Disco</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Serum</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Diva</span></div>
-<p style="margin: 18px 0 0; color: #e6e6e6; font-size: 15px">어느 단계든 음악은 하루아침에 되지 않아요. 1:1 방향 코칭과 정밀 진단이 들어 있는 <b style="color: #7be8d6">1년 구독</b>을 추천해요.</p>
+<div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px"><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">K-pop</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Hip-hop</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Cyber Punk</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Mid Tempo</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Future Bass</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Future House</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Bass House</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Garage</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Nu Disco</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Serum (무료)</span><span style="border: 1px solid #333; border-radius: 999px; padding: 5px 12px; font-size: 13px; color: #ccc">Diva</span></div>
+<p style="margin: 18px 0 0; color: #e6e6e6; font-size: 15px">어느 단계든 음악은 하루아침에 되지 않아요. 전체 강의를 무제한으로 볼 수 있는 <b style="color: #7be8d6">3개월 구독</b>으로 시작해보세요. 가장 많은 분들이 선택해요.</p>
 <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px">
 <a href="#price" style="text-decoration: none; font-weight: 900; padding: 13px 24px; border-radius: 999px; background: linear-gradient(90deg, #5ee6e0, #7cf3a6); color: #000; box-shadow: 0 0 28px rgba(110,240,200,.35)">플랜 보기</a>
 <a href="https://pf.kakao.com/_kWFzG/chat" style="text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 999px; background: #fae54a; color: #000">카톡으로 결과 상담받기</a>
@@ -323,53 +305,45 @@ html{scroll-behavior:smooth}
 <div class="pc-desc">부담 없이 한 달만 시작해보고 싶은 분께</div>
 <div class="pc-price"><span class="pc-num">39만원</span><span class="pc-unit">/ 월</span></div>
 <div class="pc-pill"><b style="color: #b3b3b3">부담 없이</b><span>한 달만 체험해보기</span></div>
-<div class="pc-total">1개월간 모든 강의 무제한 시청</div>
-<ul class="pc-list pc-muted"><li>전체 강의 무제한 · 매주 새 강의</li><li>1:1 코칭·정밀 진단은 1년 구독 전용</li></ul>
+<div class="pc-total">1개월 39만원 · 무이자 할부</div>
+<ul class="pc-list pc-muted"><li>전체 강의 무제한 · 매주 새 강의</li><li>장르 특강 포함 전체 열람</li></ul>
 <a id="buyM" href="#price" class="pc-btn pc-btn-line">1개월 구독 시작하기</a>
 </div>
-<div class="plan-y pc pc-main">
-<div class="pc-badge">추천 · BEST</div>
+<div class="plan-h pc pc-main">
+<div class="pc-badge">가장 인기</div>
+<div class="pc-name">3개월</div>
+<div class="pc-desc">충분히 배우면서 가격 부담은 줄이고 싶은 분께</div>
+<div id="hWasLbl" style="color: #8c8c8c; font-size: 13px; margin-top: 22px">정가 (1개월권 × 3)</div>
+<div id="hStrike" style="color: #ff4d4f; text-decoration: line-through; text-decoration-thickness: 3px; font-size: 36px; font-weight: 900; line-height: 1.25">1,170,000원</div>
+<div class="pc-price" style="margin-top: 2px"><span id="hNum" class="pc-num" style="color: #7be8d6">19만원</span><span class="pc-unit">/ 월</span></div>
+<div class="pc-pill" id="hSave"><b style="color: #ff6b6b">51% 할인</b><span>1개월권 대비 60만원 절약</span></div>
+<div class="pc-total" id="hTotal"><span class="nw">3개월 총 57만원 ·</span> <span class="nw">무이자 할부</span></div>
+<ul class="pc-list"><li>전체 강의 무제한 · 매주 새 강의</li><li><b style="color: #7be8d6">장르 특강 포함 전체 열람</b></li><li>구독자 전용 강의·믹스 강좌 시청</li></ul>
+<a id="buyH" href="#price" class="pc-btn pc-btn-fill">3개월 구독 시작하기</a>
+</div>
+<div class="plan-y pc pc-side">
+<div class="pc-tag">12 MONTHS</div>
 <div class="pc-name">1년</div>
-<div class="pc-desc">끝까지 가는 사람을 위한 선택</div>
+<div class="pc-desc">끝까지 가는 사람을 위한 가장 낮은 월 요금</div>
 <div id="yWasLbl" style="color: #8c8c8c; font-size: 13px; margin-top: 22px">정가 (1개월권 × 12)</div>
 <div id="yStrike" style="color: #ff4d4f; text-decoration: line-through; text-decoration-thickness: 3px; font-size: 36px; font-weight: 900; line-height: 1.25">4,680,000원</div>
-<div class="pc-price" style="margin-top: 2px"><span id="yNum" class="pc-num" style="color: #7be8d6">19만원</span><span class="pc-unit">/ 월</span></div>
-<div class="pc-pill" id="ySave"><b style="color: #ff6b6b">51% 할인</b><span>1개월권 대비 240만원 절약</span></div>
-<div class="pc-total" id="yTotal"><span class="nw">12개월 총 228만원 ·</span> <span class="nw">12개월 무이자 할부</span></div>
-<div id="yHot" class="yhot" style="display: none"><span class="nw">🔥 오픈 게릴라 ·</span> <span class="nw">12/9(수) 23:59 마감</span><span id="yLeft"></span></div>
-<ul class="pc-list"><li>전체 강의 무제한 · 매주 새 강의</li><li><b style="color: #7be8d6">첫 결제 때 1:1 방향·브랜딩 코칭</b></li><li><b style="color: #7be8d6">정밀 레벨 진단</b></li><li>분기마다 체크</li></ul>
-<a id="buyY" href="#price" class="pc-btn pc-btn-fill">1년 구독 시작하기</a>
-</div>
-<div class="plan-h pc pc-side">
-<div class="pc-tag">6 MONTHS</div>
-<div class="pc-name">6개월</div>
-<div class="pc-desc">반년 동안 집중해서 배우고 싶은 분께</div>
-<div class="pc-price"><span class="pc-num">25만원</span><span class="pc-unit">/ 월</span></div>
-<div class="pc-pill"><b style="color: #ff6b6b">36% 할인</b><span>1개월권 대비 84만원 절약</span></div>
-<div class="pc-total">6개월 총 150만원</div>
-<ul class="pc-list pc-muted"><li>전체 강의 무제한 · 매주 새 강의</li><li>1:1 코칭·정밀 진단은 1년 구독 전용</li></ul>
-<a id="buyH" href="#price" class="pc-btn pc-btn-line">6개월 구독 시작하기</a>
-</div>
-<div class="plan-p pc pc-side">
-<div class="pc-tag">PRO PACK</div>
-<div class="pc-name">1년 + 프로팩 <span style="font-size: 12px; color: #ffd84a; border: 1px solid #ffd84a; border-radius: 999px; padding: 2px 8px; vertical-align: middle">PREMIUM</span></div>
-<div class="pc-desc">작업 방향을 분기마다 직접 잡고 싶은 분께</div>
-<div class="pc-price"><span class="pc-num">299만원</span></div>
-<div class="pc-pill"><b style="color: #ffd84a">분기별 상담</b><span>연 4회 작업 방향 점검</span></div>
-<div class="pc-total">1년 · 1회 결제</div>
-<ul class="pc-list"><li><b style="color: #7be8d6">1년 구독 전체 포함</b></li><li>전체 강의 무제한 · 매주 새 강의</li><li>첫 결제 때 1:1 방향·브랜딩 코칭, 정밀 레벨 진단</li><li><b style="color: #7be8d6">미공개 프로젝트 파일 전체 제공</b></li><li><b style="color: #7be8d6">분기별 1회, 연 4회 작업 방향 상담</b></li></ul>
-<a id="buyP" href="#price" class="pc-btn pc-btn-line">프로팩 문의하기</a>
+<div class="pc-price" style="margin-top: 2px"><span id="yNum" class="pc-num" style="color: #7be8d6">15만원</span><span class="pc-unit">/ 월</span></div>
+<div class="pc-pill" id="ySave"><b style="color: #ff6b6b">61% 할인</b><span>1개월권 대비 288만원 절약</span></div>
+<div class="pc-total" id="yTotal"><span class="nw">12개월 총 180만원 ·</span> <span class="nw">무이자 할부</span></div>
+<ul class="pc-list pc-muted"><li>전체 강의 무제한 · 매주 새 강의</li><li>장르 특강 포함 전체 열람</li></ul>
+<a id="buyY" href="#price" class="pc-btn pc-btn-line">1년 구독 시작하기</a>
 </div>
 </div>
-<p style="text-align: center; color: #8c8c8c; font-size: 13px; margin: 18px 0 0">1년 구독권 최대 12개월 무이자 할부 — 할부 수수료는 MDG가 부담합니다.</p>
-<p id="yNote" style="display: none; text-align: center; color: #8c8c8c; font-size: 13px; margin: 8px 0 0">오픈 게릴라 할인은 1년 구독에만 적용되며, 마감 후 정상가(월 19만원, 총 228만원)로 돌아갑니다.</p>
+<p style="text-align: center; color: #b3b3b3; font-size: 14px; margin: 22px 0 0">💳 모든 구독권에 <b style="color: #7be8d6">무이자 할부</b>가 똑같이 적용됩니다. 할부 수수료는 MDG가 부담합니다.<br><span style="color: #8c8c8c; font-size: 13px">가능한 개월 수는 카드사·결제 금액에 따라 다를 수 있습니다.</span></p>
+<p style="text-align: center; color: #b3b3b3; font-size: 14px; margin: 14px 0 0">장르 특강은 <b style="color: #fff">개별 구매(49,000원)</b>도 가능합니다. 개별 구매한 특강은 <b style="color: #fff">영구 시청</b>할 수 있어요. 그 외 강의와 믹스 강좌는 구독 회원만 볼 수 있어요.</p>
+<div style="max-width: 640px; margin: 18px auto 0; border: 2px solid #7be8d6; background: rgba(123,232,214,.08); border-radius: 14px; padding: 18px 22px; text-align: center"><div style="color: #7be8d6; font-size: 13px; font-weight: 800">7일 이내 구독 전환 할인</div><div style="color: #fff; font-size: 18px; font-weight: 900; line-height: 1.5; margin-top: 6px">특강을 먼저 사도 괜찮아요.<br>구매 후 7일 안에 구독으로 바꾸면 <span style="color: #7be8d6">결제한 특강 금액만큼 할인</span>해 드려요.</div><div style="color: #b3b3b3; font-size: 14px; margin-top: 8px">카카오톡 오픈채팅 &quot;미디독학고수&quot;로 구매 내역과 함께 문의해 주세요.</div></div>
 </section>
 
 <!-- 10. 약속 -->
 <section style="max-width: 820px; margin: 0 auto; padding: 72px 20px 40px; text-align: center">
 <h2 style="margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.35; font-weight: 900">방법은 분명히 있습니다.<br><span style="color: #7be8d6">저희가 알려드리겠습니다.</span></h2>
-<p style="margin: 20px auto 0; max-width: 640px; color: #e6e6e6; font-size: 17px">1년 동안 안내해 드린 순서대로 꾸준히 잘 따라오셨는데도 방향이 잡히지 않는다면, 미독고 PD들을 직접 찾아와 주세요. 어디서 막혔는지 끝까지 같이 다시 짚어드리겠습니다.</p>
-<a href="#price" style="display: inline-block; margin-top: 30px; background: linear-gradient(90deg, #5ee6e0, #7cf3a6); color: #000; box-shadow: 0 0 28px rgba(110,240,200,.35); text-decoration: none; font-weight: 900; padding: 16px 34px; border-radius: 999px; font-size: 17px">지금 1년 구독 시작하기</a>
+<p style="margin: 20px auto 0; max-width: 640px; color: #e6e6e6; font-size: 17px">구독 기간 동안 안내해 드린 순서대로 꾸준히 잘 따라오셨는데도 방향이 잡히지 않는다면, 미독고 PD들을 직접 찾아와 주세요. 어디서 막혔는지 끝까지 같이 다시 짚어드리겠습니다.</p>
+<a href="#price" style="display: inline-block; margin-top: 30px; background: linear-gradient(90deg, #5ee6e0, #7cf3a6); color: #000; box-shadow: 0 0 28px rgba(110,240,200,.35); text-decoration: none; font-weight: 900; padding: 16px 34px; border-radius: 999px; font-size: 17px">지금 3개월 구독 시작하기</a>
 </section>
 
 <!-- 11. HONEST Q&A (기존 유지, 겹치는 질문 삭제) -->
@@ -383,8 +357,9 @@ html{scroll-behavior:smooth}
 <details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>결제 전에 강의를 먼저 볼 수 있나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8"><b style="color: #fff">네, 유료 특강이던 세럼 강의 풀버전을 유튜브에 무료로 공개했어요.</b> 구독 상품은 결제 후 환불이 안 되는 만큼, <a href="https://www.youtube.com/watch?v=-iQKG5SjHDs">무료 세럼 강의</a>로 MDG 강의 스타일을 먼저 확인하고 결정하세요. 강의 예제도 가입 없이 들어볼 수 있어요.</p></details>
 <details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>미디 경험이 없어도, 피아노를 못 쳐도 괜찮나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">네, 기초부터 시작하는 커리큘럼이 포함되어 있어 완전 입문자도 진행할 수 있어요. 필요한 이론은 곡을 만들어가는 과정 안에서 자연스럽게 익히게 됩니다.</p></details>
 <details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>강의는 어떻게 보나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">모든 강의는 VOD로 제공돼요. PC와 모바일에서 원하는 시간에 언제든 볼 수 있고, 구독 중에는 전체 강의를 무제한으로 볼 수 있어요.</p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>특강만 따로 살 수 있나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">네, 장르 특강은 <b style="color: #fff">49,000원</b>에 개별 구매할 수 있고, 구매한 특강은 <b style="color: #fff">영구 시청</b>이 가능해요. 구매 후 <b style="color: #fff">7일 이내에 구독으로 전환</b>하시면 결제한 특강 금액만큼 구독 가격을 할인해 드려요. 카카오톡 오픈채팅으로 구매 내역과 함께 문의해 주세요. 그 외 강의와 믹스 강좌는 구독 회원만 볼 수 있어요.</p></details>
 <details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>새로운 강의도 추가되나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">네, 새로운 강의와 장르 특강이 매주 업데이트돼요. 구독 중이라면 추가 비용 없이 새 강의도 바로 볼 수 있어요.</p></details>
-<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>환불은 어떻게 되나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">구독 상품은 디지털 콘텐츠 특성상 결제 후 환불이 불가해요. 결제 전에 꼭 확인해 주세요. 다만 강의가 안내한 내용과 다르거나 제공되지 않은 경우에는 카카오톡 채널로 문의해 주시면 확인 후 도와드려요.</p></details>
+<details style="background: #0b0b0d; border: 1px solid #1f1f24; border-radius: 16px"><summary style="cursor: pointer; padding: 24px 28px; font-size: 19px; font-weight: 800; list-style: none; display: flex; align-items: flex-start; gap: 12px"><b style="color: #7cf3a6">Q</b>환불은 어떻게 되나요?<span aria-hidden="true" style="margin-left: auto; color: #7cf3a6; font-weight: 400">+</span></summary><p style="margin: 0; padding: 0 28px 26px; color: #b8b8c4; font-size: 16px; line-height: 1.8">구독 상품과 개별 구매 특강은 디지털 콘텐츠 특성상 결제 후 단순 변심 환불이 불가해요. 결제 전에 꼭 확인해 주세요. 다만 강의가 안내한 내용과 다르거나 제공되지 않은 경우에는 카카오톡 채널로 문의해 주시면 확인 후 도와드려요.</p></details>
 </div>
 </section>
 
@@ -415,7 +390,7 @@ if(u)u.addEventListener("click",function(){post({method:"setMuted",value:false})
 
 (function(){
 var msg={beg:'기초를 천천히 쌓아야 할 단계예요.',mid:'기초는 있지만, 다음 단계로 넘어가야 할 때예요.',adv:'이미 감각이 좋아서 디테일 업그레이드가 중요한 단계예요.'};
-var byL={beg:['Serum 특강','Hip-hop 장르 특강'],mid:['리드신스 메이킹 A to Z','Future House 장르 특강'],adv:['하우스 트랙 메이킹 · 실제 발매곡 해부','누디스코 심화 특강']};
+var byL={beg:['Serum 특강 (유튜브 무료 공개)','Hip-hop 장르 특강'],mid:['리드신스 메이킹 A to Z','Future House 장르 특강'],adv:['하우스 트랙 메이킹 · 실제 발매곡 해부','누디스코 심화 특강']};
 var byT={art:['DIGICORE 트랙 메이킹 특강'],inc:['음악 수익화 필승 전략'],kpop:['K-pop 장르 특강']};
 var LL={beg:'입문',mid:'중급',adv:'고급'},TL={art:'아티스트',inc:'수익화',kpop:'케이팝'};
 var st={};
@@ -436,49 +411,15 @@ document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click'
 <script>
 
 (function(){
-// 마감 시각은 날짜로 고정합니다. 방문자마다 다시 시작하는 가짜 타이머가 아닙니다.
-var END=new Date("2026-12-09T23:59:59+09:00").getTime();
 function $(i){return document.getElementById(i)}
-function p(n){return (n<10?"0":"")+n}
-function fmt(ms){var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return (d>0?d+"일 ":"")+p(h)+":"+p(m)+":"+p(x)}
-// 상단 띠: 고정 헤더 맨 위에 넣어 스크롤해도 함께 보이게 합니다
-var tpl=$('mdgBarTpl');
-function placeBars(){
-  if(!tpl||document.querySelector('.mdg-gbar-placed'))return;
-  var hs=document.querySelectorAll('._fixed_header_section');
-  if(!hs.length){var w=$('doz_header_wrap');hs=w?[w]:[];}
-  for(var i=0;i<hs.length;i++){var c=tpl.content.firstElementChild.cloneNode(true);c.classList.add('mdg-gbar-placed');c.addEventListener('click',goPrice);c.addEventListener('keydown',function(e){if(e.key==='Enter')goPrice(e)});hs[i].insertBefore(c,hs[i].firstChild);}
-}
-function goPrice(e){var pr=$('price');if(!pr)return;if(e)e.preventDefault();var hd=0;document.querySelectorAll('._fixed_header_section').forEach(function(h){var r=h.getBoundingClientRect();if(r.height>hd)hd=r.height});window.scrollTo({top:pr.getBoundingClientRect().top+window.pageYOffset-hd-10,behavior:'smooth'});}
-var ids=['hN1','hN2','yWasLbl','yStrike','yNum','ySave','yTotal'],normal={};
-ids.forEach(function(i){var e=$(i);if(e)normal[i]=e.innerHTML;});
-var ev={hN1:'15만원',hN2:'한 달 15만원',yWasLbl:'정가 (1개월권 × 12)',yStrike:'4,680,000원',yNum:'15만원',ySave:'<b style="color: #ff6b6b">61% 할인</b><span>1개월권 대비 288만원 절약</span>',yTotal:'<span class="nw">12개월 총 180만원 ·</span> <span class="nw">오픈 게릴라 할인가 ·</span> <span class="nw">12개월 무이자 할부</span>'};
-var state='';
 var SHOP='/shop_view?idx=';
 var LINKS={
-  m:SHOP+'14',      // 1개월 390,000원 (기존 상품)
-  h:SHOP+'30',      // 6개월 1,500,000원
-  yEvent:SHOP+'28', // 1년 게릴라 1,800,000원 (마감 전)
-  yNormal:SHOP+'9', // 1년 2,280,000원 (기존 상품, 마감 후)
-  p:SHOP+'29'       // 1년 + 프로팩 2,990,000원
+  m:SHOP+'14',  // 1개월 390,000원
+  h:SHOP+'15',  // 3개월 570,000원
+  y:SHOP+'9',   // 1년 1,800,000원
 };
 function setLink(id,url){var a=$(id);if(!a)return;a.href=url||'#price';}
-setLink('buyM',LINKS.m);setLink('buyH',LINKS.h);setLink('buyP',LINKS.p);
-function apply(on){
-  var src=on?ev:normal;
-  ids.forEach(function(i){var e=$(i);if(e&&src[i]!==undefined)e.innerHTML=src[i];});
-  document.querySelectorAll('.mdg-gbar').forEach(function(b){b.classList.toggle('off',!on)});
-  var hot=$('yHot');if(hot)hot.style.display=on?'block':'none';
-  var note=$('yNote');if(note)note.style.display=on?'block':'none';
-  setLink('buyY',on?LINKS.yEvent:LINKS.yNormal);
-}
-function tick(){
-  placeBars();
-  var left=END-Date.now(),on=left>0;
-  if(state!==String(on)){state=String(on);apply(on);}
-  if(on){var t=fmt(left);document.querySelectorAll('.mdg-gtime').forEach(function(g){g.textContent=t});if($('yLeft'))$('yLeft').innerHTML='<small>마감까지 남은 시간</small>'+t;}
-}
-tick();setInterval(tick,1000);
+setLink('buyM',LINKS.m);setLink('buyH',LINKS.h);setLink('buyY',LINKS.y);
 // 가격표가 보이는 동안 플로팅 구독 버튼을 숨겨 카드 문구를 가리지 않게 합니다
 var pr=$('price');
 if(pr&&'IntersectionObserver' in window){new IntersectionObserver(function(e){var fl=$('mdg-float-cta');if(fl)fl.classList.toggle('mdg-hide',e[0].isIntersecting)},{rootMargin:'-20% 0px -20% 0px'}).observe(pr);}
