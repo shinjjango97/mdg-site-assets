@@ -437,3 +437,18 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
  var hd=0;document.querySelectorAll("._fixed_header_section").forEach(function(h){var r=h.getBoundingClientRect();if(r.height>hd)hd=r.height});
  window.scrollTo({top:pr.getBoundingClientRect().top+window.pageYOffset-hd-10,behavior:"smooth"})},true);
 })();</script>
+
+<script>(function(){
+/* 리드신스 강좌 오픈: 홈 '곧 공개되는 강의' 슬라이드에서 리드신스 제거 */
+var T="리드신스 메이킹 A to Z";
+function scan(root,n){
+  var c=0;
+  root.querySelectorAll("article.soon-slide").forEach(function(a){
+    var h=a.querySelector("h3");
+    if(h&&h.textContent.trim()===T){a.parentNode.removeChild(a);c++}
+  });
+  root.querySelectorAll("*").forEach(function(e){if(e.shadowRoot)c+=scan(e.shadowRoot)});
+  return c;
+}
+var tries=0,iv=setInterval(function(){scan(document);if(++tries>40)clearInterval(iv)},500);
+})();</script>
